@@ -58,4 +58,4 @@ For a real model run, enter an OpenAI-compatible API key, model, and optional ba
 
 ## Demo notes
 
-API keys stay in server memory for the interview only. There is no auth, database, or persistence across restarts. Run a single uvicorn worker because sessions and event history are in memory.
+Setup inputs, including API keys, are stored in browser localStorage so a refresh can restore them. Keys also stay in server memory for the interview only. There is no auth, database, or backend persistence across restarts. Run a single uvicorn worker because sessions and event history are in memory.

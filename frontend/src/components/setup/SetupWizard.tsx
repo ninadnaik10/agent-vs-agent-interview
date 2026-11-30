@@ -247,7 +247,7 @@ export default function SetupWizard({
       </section>
 
       <p className="privacy-note">
-        Keys stay in this tab and in server memory for the interview. Nothing is saved.
+        Setup, including API keys, is saved in this browser. Keys use server memory only during the interview.
       </p>
     </main>
   );

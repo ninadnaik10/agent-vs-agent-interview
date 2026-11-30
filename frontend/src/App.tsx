@@ -4,6 +4,7 @@ import Arena from "./components/arena/Arena";
 import VsSplash from "./components/arena/VsSplash";
 import SetupWizard from "./components/setup/SetupWizard";
 import { useInterviewEvents } from "./state/useInterviewEvents";
+import { loadInterviewId, loadSetup, saveInterviewId, saveSetup } from "./state/persistence";
 import type { SetupValues, StartInterviewInput } from "./types";
 
 const initialSetup: SetupValues = {
@@ -30,13 +31,16 @@ function toStartInput(values: SetupValues): StartInterviewInput {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<"setup" | "arena">("setup");
-  const [setup, setSetup] = useState<SetupValues>(initialSetup);
-  const [interviewId, setInterviewId] = useState<string | null>(null);
+  const [setup, setSetup] = useState<SetupValues>(() => loadSetup(initialSetup));
+  const [interviewId, setInterviewId] = useState<string | null>(() => loadInterviewId());
+  const [screen, setScreen] = useState<"setup" | "arena">(interviewId ? "arena" : "setup");
   const [showSplash, setShowSplash] = useState(false);
   const [starting, setStarting] = useState(false);
   const [startError, setStartError] = useState("");
   const interview = useInterviewEvents(interviewId);
+
+  useEffect(() => saveSetup(setup), [setup]);
+  useEffect(() => saveInterviewId(interviewId), [interviewId]);
 
   useEffect(() => {
     if (!showSplash) return;
