@@ -2,7 +2,43 @@
 
 A tiny interview game show where a Hiring Agent and a Candidate Agent talk over the real A2A protocol. Give them a resume and a job description, watch the hiring rubric fill in live, then reveal the verdict and any stretched answers.
 
-![Screenshot placeholder](docs/screenshot.png)
+## Screenshots
+
+### 1. Configure the agents
+
+Choose an OpenAI-compatible model and endpoint for each agent, or share one configuration between them. Browser storage restores the setup after a refresh.
+
+![Agent configuration screen](docs/screenshots/01-agent-setup.png)
+
+### 2. Add the resume
+
+Paste or upload a Markdown resume, then check the rendered preview before giving it to the Candidate Agent as its source of truth.
+
+![Resume upload and preview](docs/screenshots/02-resume.png)
+
+### 3. Add the job description and interview options
+
+Add the job description, choose an Honest or Embellisher candidate, and set the maximum number of questions.
+
+![Job description and interview options](docs/screenshots/03-job-description.png)
+
+### 4. Watch the live interview
+
+Messages stream into the arena while the Hiring Agent updates its rubric, suspicion, and fit score. The interview ends with closing statements from both agents.
+
+![Live interview arena](docs/screenshots/04-live-arena.png)
+
+### 5. Inspect real A2A traffic
+
+Open the protocol drawer to inspect requests and responses, distinguish text parts from private data parts, and copy the raw JSON.
+
+![A2A traffic inspector](docs/screenshots/05-a2a-traffic.png)
+
+### 6. Review the final scorecard
+
+The scorecard combines the evidence-weighted score with the Hiring Agent's verdict, requirement evidence, turn references, strengths, red flags, and stretch reveal.
+
+![Final scorecard and stretch reveal](docs/screenshots/06-scorecard.png)
 
 ## Run locally
 
