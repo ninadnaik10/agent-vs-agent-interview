@@ -33,6 +33,10 @@ _load_dotenv()
 
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:8001").rstrip("/")
 FAKE_LLM = os.getenv("FAKE_LLM", "0").strip().lower() in {"1", "true", "yes", "on"}
+FRONTEND_URL = os.getenv("FRONTEND_URL", "").strip().rstrip("/")
+CORS_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173"]
+if FRONTEND_URL:
+    CORS_ORIGINS.append(FRONTEND_URL)
 
 
 def env_agent_config(agent: str) -> dict[str, str]:

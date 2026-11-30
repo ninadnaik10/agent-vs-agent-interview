@@ -11,6 +11,7 @@ from a2a.server.routes import (
     create_jsonrpc_routes,
 )
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -20,6 +21,7 @@ from app.orchestrator import run_interview
 from app.schemas import LLMConfig, StartInterviewRequest
 from app.sessions import create_interview, get_interview
 from app.settings import (
+    CORS_ORIGINS,
     DOCUMENT_LIMIT,
     FAKE_LLM,
     PROJECT_ROOT,
@@ -29,6 +31,12 @@ from app.settings import (
 
 
 app = FastAPI(title="Agent versus Agent: The Interview")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 for agent, card, handler in (
     ("hiring", hiring_card(), hiring_request_handler()),

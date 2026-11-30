@@ -1,3 +1,4 @@
+import { apiUrl } from "./config";
 import type { Samples, StartInterviewInput } from "./types";
 
 async function responseError(response: Response): Promise<string> {
@@ -24,7 +25,7 @@ async function responseError(response: Response): Promise<string> {
 }
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(url, init);
+  const response = await fetch(apiUrl(url), init);
   if (!response.ok) throw new Error(await responseError(response));
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;

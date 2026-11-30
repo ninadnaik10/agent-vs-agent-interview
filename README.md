@@ -78,6 +78,31 @@ uvicorn app.main:app --port 8001
 
 Open http://127.0.0.1:8001.
 
+## Separate backend and frontend on Render
+
+For the backend Web Service, use this start command:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+Set these backend environment variables, replacing the example hosts with your Render hosts:
+
+```text
+BASE_URL=https://your-backend.onrender.com
+FRONTEND_URL=https://your-frontend.onrender.com
+```
+
+`BASE_URL` advertises the public A2A endpoints and lets the orchestrator call them. `FRONTEND_URL` allows cross-origin API and SSE requests from the Static Site.
+
+For the frontend Static Site, set the root directory to `frontend`, the build command to `npm install && npm run build`, and the publish directory to `dist`. Add this environment variable in Render:
+
+```text
+VITE_BACKEND_URL=https://your-backend.onrender.com
+```
+
+Vite embeds `VITE_BACKEND_URL` at build time, so redeploy the frontend after changing it. Leave it blank for local proxy development or a same-origin deployment.
+
 ## Try it without API keys
 
 Set `FAKE_LLM=1` in `.env`, start the backend, and use the sample resume and job description in the setup wizard. Fake mode still makes real A2A HTTP calls, so the traffic inspector shows the complete protocol exchange.

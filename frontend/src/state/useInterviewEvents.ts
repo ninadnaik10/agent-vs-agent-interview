@@ -1,5 +1,6 @@
 import { useEffect, useReducer } from "react";
 import { initialInterviewState, interviewReducer } from "./interviewReducer";
+import { apiUrl } from "../config";
 import type { InterviewEvent } from "../types";
 
 const EVENT_NAMES: InterviewEvent["type"][] = [
@@ -27,7 +28,7 @@ export function useInterviewEvents(interviewId: string | null) {
 
     let disposed = false;
     let terminal = false;
-    const source = new EventSource(`/api/interviews/${interviewId}/events`);
+    const source = new EventSource(apiUrl(`/api/interviews/${interviewId}/events`));
 
     const close = () => {
       terminal = true;
