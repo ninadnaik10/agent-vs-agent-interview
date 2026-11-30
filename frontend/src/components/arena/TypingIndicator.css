@@ -1,0 +1,73 @@
+.typing {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+  animation: fade-in 200ms ease-out;
+}
+
+.typing.candidate {
+  flex-direction: row-reverse;
+}
+
+.typing-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.typing.candidate .typing-body {
+  align-items: flex-end;
+}
+
+.typing-label {
+  margin: 0 6px 6px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 14px 18px;
+  border: var(--line);
+  border-radius: 22px;
+}
+
+.typing.hiring .typing-bubble {
+  border-bottom-left-radius: 6px;
+  background: var(--grape);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.typing.candidate .typing-bubble {
+  border-bottom-right-radius: 6px;
+  background: white;
+  box-shadow: -4px 4px 0 var(--tangerine);
+}
+
+.typing-bubble i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  animation: typing-bounce 900ms infinite ease-in-out;
+}
+
+.typing.hiring .typing-bubble i { background: white; }
+.typing.candidate .typing-bubble i { background: var(--tangerine); }
+
+.typing-bubble i:nth-child(2) { animation-delay: 130ms; }
+.typing-bubble i:nth-child(3) { animation-delay: 260ms; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .typing .msg-avatar {
+    display: none;
+  }
+}

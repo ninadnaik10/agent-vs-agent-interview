@@ -1,0 +1,336 @@
+/*
+  Agent vs Agent — "fight night" theme
+  A deep indigo stage lit from two corners (grape = Hiring, tangerine = Candidate).
+  Content sits on warm white panels. Outlines and hard shadows are reserved for the
+  big surfaces and primary buttons; everything inside them stays flat.
+*/
+:root {
+  /* Stage */
+  --stage: #1d0f4a;
+  --stage-2: #2a1766;
+  --stage-line: rgba(255, 255, 255, 0.12);
+  --stage-text: #efeaff;
+  --stage-muted: #a99fd6;
+
+  /* Sides */
+  --grape: #6a3dff;
+  --grape-deep: #4b22d9;
+  --grape-soft: #ece6ff;
+  --tangerine: #ff7a1a;
+  --tangerine-deep: #c25300;
+  --tangerine-soft: #fff0e2;
+
+  /* Signals */
+  --lemon: #ffd93d;
+  --lemon-soft: #fff6c7;
+  --mint: #2bd98f;
+  --mint-deep: #0f8f58;
+  --mint-soft: #dcfbec;
+  --berry: #ff3d7f;
+  --berry-deep: #b3124b;
+  --berry-soft: #ffe2ec;
+
+  /* Surfaces & text */
+  --panel: #fffdf8;
+  --panel-2: #f6f2ea;
+  --ink: #1a1033;
+  --ink-soft: #5f5876;
+  --ink-faint: #9a93ad;
+  --hairline: #e6e0d6;
+
+  /* Type */
+  --font-display: "Bungee", "Arial Black", system-ui, sans-serif;
+  --font-body: "Bricolage Grotesque Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Shape */
+  --line: 3px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 9px;
+  --r-pill: 999px;
+
+  /* Status scale used by rubric pips */
+  --status-unknown: #d9d3e6;
+  --status-weak: #b7a6ff;
+  --status-partial: var(--lemon);
+  --status-strong: var(--mint);
+  --status-concern: var(--berry);
+
+  /* Viewport units, corrected for the presentation zoom below */
+  --zoom: 1;
+  --vh: calc(1dvh / var(--zoom));
+  --vw: calc(1vw / var(--zoom));
+
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  color: var(--ink);
+  background: var(--stage);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--stage);
+}
+
+/*
+  Presentation scale. The layout is tuned for a ~1280-1536px canvas; on 1080p and
+  1440p screens the whole UI scales up proportionally instead of stretching, so it
+  reads well full-screen and survives X's video downscaling.
+  Inside a zoomed root, viewport units are multiplied too, so every vh/vw in the app
+  goes through --vh / --vw, which divide the zoom back out.
+*/
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root {
+    --zoom: 1.25;
+    zoom: 1.25;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1350px) {
+  :root {
+    --zoom: 1.6;
+    zoom: 1.6;
+  }
+}
+
+/* canvas-confetti sizes its canvas to the real window; keep it unzoomed */
+body > canvas {
+  zoom: calc(1 / var(--zoom));
+}
+
+body {
+  min-width: 320px;
+  min-height: calc(100 * var(--vh));
+  margin: 0;
+  background: var(--stage);
+}
+
+/* The stage: two coloured spotlights and a faint floor grid. Used by setup + arena. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 70% at 0% 0%, rgba(106, 61, 255, 0.55), transparent 70%),
+    radial-gradient(60% 70% at 100% 0%, rgba(255, 122, 26, 0.38), transparent 70%),
+    radial-gradient(80% 60% at 50% 110%, rgba(255, 61, 127, 0.18), transparent 70%),
+    var(--stage);
+}
+
+.stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--stage-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stage-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  content: "";
+  opacity: 0.35;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 55%, black 100%);
+  pointer-events: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button,
+a,
+input,
+textarea,
+summary,
+[tabindex] {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--lemon);
+  outline-offset: 3px;
+}
+
+button {
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::selection {
+  background: var(--lemon);
+  color: var(--ink);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: var(--line);
+  border-radius: var(--r-pill);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 110ms ease, box-shadow 110ms ease, background 110ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.button-primary {
+  background: var(--grape);
+  color: white;
+}
+
+.button-go {
+  min-height: 54px;
+  padding: 12px 28px;
+  background: var(--lemon);
+  box-shadow: var(--shadow);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.button-go:hover:not(:disabled) {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.button-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.button-ghost:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background: rgba(26, 16, 51, 0.06);
+}
+
+.button-small {
+  min-height: 34px;
+  padding: 6px 14px;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 13px;
+}
+
+.button-small:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Status pips: four segments that fill with evidence. */
+.pips {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.pips > i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--status-unknown);
+  transition: background 260ms ease;
+}
+
+.pips.status-weak > i:nth-child(-n + 1) { background: var(--status-weak); }
+.pips.status-partial > i:nth-child(-n + 2) { background: var(--status-partial); }
+.pips.status-strong > i { background: var(--status-strong); }
+.pips.status-concern > i { background: var(--status-concern); }
+
+.status-word {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-word.status-unknown { color: var(--ink-faint); }
+.status-word.status-weak { color: var(--grape-deep); }
+.status-word.status-partial { color: #8a6a00; }
+.status-word.status-strong { color: var(--mint-deep); }
+.status-word.status-concern { color: var(--berry-deep); }
+
+.form-error {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 5px solid var(--berry);
+  border-radius: var(--r-sm);
+  background: var(--berry-soft);
+  color: var(--berry-deep);
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

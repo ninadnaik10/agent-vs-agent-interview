@@ -1,0 +1,121 @@
+.arena-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100 * var(--vh));
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.arena-workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+  padding: 8px 18px 16px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.chat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 12px;
+  min-height: 50px;
+  padding: 8px 12px 8px 20px;
+  border-bottom: 2px solid var(--hairline);
+}
+
+.chat-toolbar-title {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.button-end {
+  background: var(--berry-soft);
+}
+
+.button-scorecard {
+  background: var(--mint);
+}
+
+.arena-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 11px 20px;
+  border-bottom: 2px solid var(--berry);
+  background: var(--berry-soft);
+  color: var(--berry-deep);
+  font-size: 14px;
+}
+
+.arena-error > span {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.arena-error p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .arena-workspace {
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 22px;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 10px 28px 22px;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .arena-workspace {
+    gap: 12px;
+    padding: 4px 14px 12px;
+  }
+
+  .chat-toolbar {
+    min-height: 44px;
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .arena-shell {
+    min-height: 650px;
+  }
+
+  .arena-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 6px 10px 10px;
+  }
+}

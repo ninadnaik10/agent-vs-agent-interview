@@ -1,0 +1,276 @@
+.doc-step {
+  --side: var(--grape);
+  --side-soft: var(--grape-soft);
+  --side-deep: var(--grape-deep);
+}
+
+.doc-step.side-candidate {
+  --side: var(--tangerine);
+  --side-soft: var(--tangerine-soft);
+  --side-deep: var(--tangerine-deep);
+}
+
+.doc-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.doc-badge {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--side);
+  box-shadow: var(--shadow-sm);
+  font-size: 28px;
+}
+
+.doc-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.doc-heading p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.doc-sample {
+  margin-left: auto;
+  background: var(--side-soft);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  height: clamp(250px, calc(40 * var(--vh)), 380px);
+}
+
+/* Editor */
+.doc-editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  background: white;
+  transition: box-shadow 140ms ease;
+}
+
+.doc-editor:focus-within {
+  box-shadow: 0 0 0 4px var(--side-soft);
+}
+
+.doc-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px 7px 14px;
+  border-bottom: 2px solid var(--hairline);
+  background: var(--panel-2);
+}
+
+.doc-editor-bar label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.doc-editor-meta {
+  overflow: hidden;
+  color: var(--ink-faint);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-upload {
+  margin-left: auto;
+  padding: 5px 11px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.doc-upload:hover {
+  background: var(--side-soft);
+}
+
+.doc-editor textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 14px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--ink);
+  font: 13px/1.6 var(--font-mono);
+}
+
+.doc-editor textarea:focus-visible {
+  outline: none;
+}
+
+.doc-editor textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.doc-drop-hint {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  color: var(--ink-faint);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.doc-drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--side);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--side-soft) 92%, transparent);
+}
+
+.doc-drop-overlay span {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--side-deep);
+}
+
+/* Preview sheet */
+.doc-sheet {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-top: 8px solid var(--side);
+  border-radius: var(--r-md);
+  background: white;
+  box-shadow: 4px 4px 0 var(--side-soft);
+}
+
+.doc-sheet-scroll {
+  height: 100%;
+  overflow: auto;
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.doc-sheet-scroll > :first-child {
+  margin-top: 0;
+}
+
+.doc-sheet-scroll h1,
+.doc-sheet-scroll h2,
+.doc-sheet-scroll h3 {
+  margin: 16px 0 6px;
+  line-height: 1.2;
+}
+
+.doc-sheet-scroll h1 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.doc-sheet-scroll h2 {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--side-soft);
+  color: var(--side-deep);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.doc-sheet-scroll h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.doc-sheet-scroll p,
+.doc-sheet-scroll ul,
+.doc-sheet-scroll ol {
+  margin: 6px 0;
+}
+
+.doc-sheet-scroll ul,
+.doc-sheet-scroll ol {
+  padding-left: 20px;
+}
+
+.doc-sheet-scroll li::marker {
+  color: var(--side);
+}
+
+.doc-sheet-empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  height: 100%;
+  min-height: 160px;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.doc-sheet-empty span {
+  font-size: 36px;
+  filter: grayscale(0.6);
+  opacity: 0.7;
+}
+
+.doc-sheet-empty p {
+  margin: 8px 0 0;
+}
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .doc-heading {
+    margin-bottom: 12px;
+  }
+
+  .doc-grid {
+    height: clamp(170px, calc(30 * var(--vh)), 260px);
+  }
+}
+
+@media (max-width: 760px) {
+  .doc-heading {
+    flex-wrap: wrap;
+  }
+
+  .doc-sample {
+    margin-left: 0;
+  }
+
+  .doc-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .doc-editor {
+    height: 240px;
+  }
+
+  .doc-sheet {
+    height: 240px;
+  }
+}

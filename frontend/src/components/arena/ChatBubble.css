@@ -1,0 +1,178 @@
+.msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: min(88%, calc(62ch + 64px));
+  margin-bottom: 14px;
+  animation: msg-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  scroll-margin: 90px;
+}
+
+.msg.candidate {
+  flex-direction: row-reverse;
+  margin-left: auto;
+}
+
+.msg.hiring {
+  transform-origin: bottom left;
+}
+
+.msg.candidate {
+  transform-origin: bottom right;
+}
+
+.msg-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: white;
+  font-size: 24px;
+}
+
+.hiring .msg-avatar { background: var(--grape-soft); }
+.candidate .msg-avatar { background: var(--tangerine-soft); }
+
+.msg-body {
+  min-width: 0;
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 6px 6px;
+  font-size: 12px;
+}
+
+.candidate .msg-meta {
+  flex-direction: row-reverse;
+}
+
+.msg-name {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.msg-tag {
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hiring .msg-tag { background: var(--grape-soft); color: var(--grape-deep); }
+.candidate .msg-tag { background: var(--tangerine-soft); color: var(--tangerine-deep); }
+
+.msg-live {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.msg-bubble {
+  position: relative;
+  padding: 14px 18px;
+  border: var(--line);
+  border-radius: 22px;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.hiring .msg-bubble {
+  border-bottom-left-radius: 6px;
+  background: var(--grape);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: white;
+}
+
+.candidate .msg-bubble {
+  border-bottom-right-radius: 6px;
+  background: white;
+  box-shadow: -4px 4px 0 var(--tangerine);
+  color: var(--ink);
+}
+
+.msg-bubble p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.msg.highlighted .msg-bubble {
+  box-shadow: 0 0 0 5px var(--lemon), 0 0 0 8px var(--ink);
+  transform: scale(1.015);
+}
+
+/* Revealed after the scorecard: the candidate admitted stretching here */
+.stretch-sticker {
+  position: absolute;
+  top: -14px;
+  left: -10px;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--lemon);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  transform: rotate(-6deg);
+  animation: sticker-slap 380ms cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.msg.stretched .msg-bubble {
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 217, 61, 0.18) 0 10px, transparent 10px 20px),
+    white;
+}
+
+.generating-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 4px;
+  border-radius: 1px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: generating-blink 800ms steps(2, end) infinite;
+}
+
+@keyframes generating-blink {
+  0%, 45% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sticker-slap {
+  from { opacity: 0; transform: scale(1.8) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generating-cursor {
+    animation: none;
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 600px) {
+  .msg {
+    max-width: 100%;
+  }
+
+  .msg-avatar {
+    display: none;
+  }
+
+  .msg-bubble p {
+    font-size: 16px;
+  }
+}

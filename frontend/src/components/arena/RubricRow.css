@@ -1,0 +1,111 @@
+.rubric-row {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.rubric-row:hover:not(:disabled) {
+  border-color: var(--hairline);
+  background: white;
+}
+
+.rubric-row:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.rubric-row.has-update {
+  animation: row-flash 1200ms ease-out;
+}
+
+.rubric-row.is-latest {
+  border-color: var(--ink);
+  background: white;
+  box-shadow: 3px 3px 0 var(--lemon);
+}
+
+.rubric-row.status-concern {
+  background: var(--berry-soft);
+}
+
+.rubric-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.requirement-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rubric-row .pips {
+  margin-top: 5px;
+}
+
+.rubric-row .pips > i {
+  animation: pip-pop 380ms ease-out;
+}
+
+.requirement-evidence {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.requirement-evidence .status-word {
+  flex-shrink: 0;
+}
+
+.evidence-text {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rubric-row.is-latest .evidence-text {
+  -webkit-line-clamp: 3;
+}
+
+.evidence-turn {
+  flex-shrink: 0;
+  padding: 0 6px;
+  border-radius: var(--r-pill);
+  background: var(--grape-soft);
+  color: var(--grape-deep);
+  font-family: var(--font-display);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.requirement-evidence.waiting .status-word {
+  font-weight: 600;
+}
+
+@keyframes row-flash {
+  0%, 30% { background: var(--lemon-soft); }
+  100% { background: transparent; }
+}
+
+@keyframes pip-pop {
+  0% { transform: scaleY(1); }
+  40% { transform: scaleY(1.8); }
+  100% { transform: scaleY(1); }
+}

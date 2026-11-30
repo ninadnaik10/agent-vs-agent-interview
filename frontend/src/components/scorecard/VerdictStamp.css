@@ -1,0 +1,35 @@
+.verdict-stamp {
+  display: inline-block;
+  padding: 12px 22px 9px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: white;
+  box-shadow: 6px 6px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, calc(3.6 * var(--vw)), 48px);
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+  animation: verdict-slam 460ms 120ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.verdict-stamp.positive {
+  color: var(--mint-deep);
+}
+
+.verdict-stamp.negative {
+  color: var(--berry-deep);
+}
+
+@keyframes verdict-slam {
+  from { opacity: 0; transform: scale(2.4) rotate(-14deg); }
+  70% { opacity: 1; transform: scale(0.94) rotate(-4deg); }
+  to { opacity: 1; transform: scale(1) rotate(-5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .verdict-stamp {
+    animation-name: fade-in;
+  }
+}

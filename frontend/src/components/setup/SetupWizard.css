@@ -1,0 +1,438 @@
+.setup-screen {
+  min-height: calc(100 * var(--vh));
+  padding: 28px 24px 22px;
+  color: var(--stage-text);
+}
+
+.setup-screen > * {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
+/* Poster title: the two sides as angled plates, VS between them */
+.setup-hero {
+  position: relative;
+  text-align: center;
+}
+
+.poster-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.poster-plate {
+  display: inline-block;
+  padding: 10px 22px 8px;
+  border: var(--line);
+  color: white;
+  font-size: clamp(32px, calc(5 * var(--vw)), 60px);
+  transform: skewX(-10deg);
+}
+
+.plate-hiring {
+  background: var(--grape);
+  box-shadow: 6px 6px 0 var(--ink), -2px -2px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+.plate-candidate {
+  background: var(--tangerine);
+  box-shadow: 6px 6px 0 var(--ink), -2px -2px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+.poster-vs {
+  color: var(--lemon);
+  font-size: clamp(30px, calc(4.2 * var(--vw)), 50px);
+  text-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-8deg);
+}
+
+.poster-sub {
+  max-width: 58ch;
+  margin: 18px auto 0;
+  color: var(--stage-muted);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.poster-sub strong {
+  color: white;
+  font-weight: 700;
+}
+
+.fake-badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(43, 217, 143, 0.16);
+  color: var(--mint);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Round tracker */
+.round-track {
+  margin-top: 22px;
+  margin-bottom: 16px;
+}
+
+.round-track ol {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.round-track li {
+  display: flex;
+  align-items: center;
+}
+
+.round-track li + li::before {
+  width: 28px;
+  height: 2px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--stage-line);
+  content: "";
+}
+
+.round-track li.complete + li::before,
+.round-track li.active + li.upcoming::before {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.round-track button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--stage-muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.round-track button:hover:not(:disabled) {
+  color: white;
+}
+
+.round-num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.round-track .active button {
+  background: white;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.round-track .active .round-num {
+  border-color: var(--ink);
+  background: var(--lemon);
+}
+
+.round-track .complete button {
+  color: white;
+}
+
+.round-track .complete .round-num {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+/* Main panel */
+.setup-panel {
+  position: relative;
+  padding: 26px;
+  border: var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  box-shadow: 8px 8px 0 var(--ink);
+  color: var(--ink);
+}
+
+.setup-step {
+  animation: rise-in 220ms ease-out;
+}
+
+/* Step 1 — fight card */
+.fight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.fight-card-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 8px;
+}
+
+.vs-medallion {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--lemon);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  font-size: 30px;
+  transform: rotate(-8deg);
+}
+
+.link-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.link-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--panel-2);
+  transition: background 150ms ease;
+}
+
+.switch-track > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: white;
+  transition: transform 150ms ease;
+}
+
+.link-toggle input:checked + .switch-track {
+  background: var(--mint);
+}
+
+.link-toggle input:checked + .switch-track > span {
+  transform: translateX(20px);
+}
+
+.link-toggle input:focus-visible + .switch-track {
+  outline: 3px solid var(--grape);
+  outline-offset: 3px;
+}
+
+.link-toggle-text {
+  max-width: 11ch;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Footer */
+.setup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 2px solid var(--hairline);
+}
+
+.setup-hint,
+.inline-note {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.privacy-note {
+  margin-top: 16px;
+  color: var(--stage-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .setup-screen > * {
+    width: min(1240px, 100%);
+  }
+
+  .setup-screen {
+    padding-top: 48px;
+  }
+
+  .setup-panel {
+    padding: 32px;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .setup-screen {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .poster-plate {
+    padding: 8px 18px 6px;
+    font-size: 42px;
+  }
+
+  .poster-vs {
+    font-size: 36px;
+  }
+
+  .poster-sub {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .round-track {
+    margin-top: 14px;
+    margin-bottom: 12px;
+  }
+
+  .setup-panel {
+    padding: 20px 22px;
+  }
+
+  .setup-actions {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  .privacy-note {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .fight-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .fight-card-center {
+    flex-direction: row;
+    padding: 4px 0;
+  }
+
+  .vs-medallion {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+
+  .link-toggle {
+    flex-direction: row;
+  }
+
+  .link-toggle-text {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .setup-screen {
+    padding: 18px 12px;
+  }
+
+  .setup-panel {
+    padding: 16px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .round-track li + li::before {
+    width: 10px;
+  }
+
+  .round-track button {
+    padding-right: 10px;
+    font-size: 13px;
+  }
+
+  .setup-hint {
+    display: none;
+  }
+}
+
+/* Step 3 also holds the interview options, so its editor gives up some height */
+.step-2 .doc-grid {
+  height: clamp(200px, calc(29 * var(--vh)), 320px);
+}
+
+/* After step 1 the poster shrinks so the work area gets the room */
+.setup-hero.compact .poster-plate {
+  padding: 6px 14px 4px;
+  font-size: 30px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.setup-hero.compact .poster-vs {
+  font-size: 26px;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.setup-hero.compact + .round-track,
+.setup-hero.compact ~ .round-track {
+  margin-top: 16px;
+}
+
+.setup-hero.compact .fake-badge {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  margin: 0;
+}
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .setup-hero.compact .poster-plate {
+    font-size: 26px;
+  }
+
+  .step-2 .doc-grid {
+    height: clamp(150px, calc(26 * var(--vh)), 230px);
+  }
+}
+
+@media (max-width: 900px) {
+  .setup-hero.compact .fake-badge {
+    position: static;
+    margin-top: 10px;
+  }
+}

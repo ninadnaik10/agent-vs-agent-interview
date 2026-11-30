@@ -1,0 +1,191 @@
+.fighter {
+  --side: var(--grape);
+  --side-soft: var(--grape-soft);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--side);
+  transition: opacity 160ms ease;
+}
+
+.fighter.candidate {
+  --side: var(--tangerine);
+  --side-soft: var(--tangerine-soft);
+}
+
+.fighter-band {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: var(--line);
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.09) 0 10px, transparent 10px 20px),
+    var(--side);
+  color: white;
+}
+
+.fighter.candidate .fighter-band {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.fighter-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  border: var(--line);
+  border-radius: 50%;
+  background: white;
+  box-shadow: var(--shadow-sm);
+  font-size: 36px;
+}
+
+.fighter-id {
+  min-width: 0;
+}
+
+.fighter-id h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 rgba(26, 16, 51, 0.45);
+}
+
+.fighter-id p {
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.fighter-fields {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 18px;
+}
+
+.fighter.is-synced .fighter-fields .field {
+  opacity: 0.45;
+}
+
+.fighter-note {
+  width: fit-content;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--side-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field label span {
+  margin-left: 4px;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid var(--hairline);
+  border-radius: var(--r-sm);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field input::placeholder {
+  color: var(--ink-faint);
+}
+
+.field input:hover:not(:disabled) {
+  border-color: #cfc6ba;
+}
+
+.field input:focus-visible {
+  border-color: var(--side);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--side-soft);
+}
+
+.field input:disabled {
+  background: var(--panel-2);
+  cursor: not-allowed;
+}
+
+.key-input {
+  position: relative;
+}
+
+.key-input input {
+  padding-right: 66px;
+}
+
+.key-toggle {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--side-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) and (min-width: 901px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .fighter-avatar {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+    font-size: 28px;
+  }
+
+  .fighter-id h3 {
+    font-size: 18px;
+  }
+}
