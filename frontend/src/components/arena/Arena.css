@@ -84,6 +84,12 @@
   line-height: 1.4;
 }
 
+.error-home {
+  flex-shrink: 0;
+  margin-left: auto;
+  background: white;
+}
+
 @media (min-width: 1600px) and (min-height: 900px) {
   .arena-workspace {
     grid-template-columns: 360px minmax(0, 1fr);

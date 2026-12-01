@@ -125,6 +125,9 @@ export default function Arena({
                 {state.error && <strong>{state.error.agent}: </strong>}
                 {errorText}
               </p>
+              <button type="button" className="button button-small error-home" onClick={onNewInterview}>
+                Back to home
+              </button>
             </div>
           )}
 
